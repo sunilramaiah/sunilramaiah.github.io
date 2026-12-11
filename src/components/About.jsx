@@ -23,6 +23,11 @@ export default function About() {
               engineers can do their best work.
             </p>
             <p>
+              I'm an <strong>AI enthusiast and a lifelong learner</strong>. I spend nights and
+              weekends building with LLMs and agentic frameworks, because shipping something
+              real is the fastest way to learn what a new technology can actually do.
+            </p>
+            <p>
               Outside of tech, I'm an avid <strong>golfer and teacher</strong>. I believe
               golf — like engineering — rewards patience, precision, and a commitment to
               continuous improvement. I compete in amateur tournaments and love helping
@@ -32,9 +37,9 @@ export default function About() {
           <div className="about-stats">
             {[
               { num: '20+', label: 'Years of Experience' },
-              { num: '500+', label: 'LinkedIn Connections' },
-              { num: '4K+', label: 'LinkedIn Followers' },
-              { num: '⛳', label: 'Passionate Golfer' },
+              { num: '7', label: 'Companies, startup to enterprise' },
+              { num: '8-30+', label: 'Built and managed team sizes' },
+              { num: '3', label: 'Golf titles in 2026' },
             ].map(({ num, label }) => (
               <div className="stat-card" key={label}>
                 <div className="stat-num">{num}</div>
@@ -43,6 +48,23 @@ export default function About() {
             ))}
           </div>
         </div>
+
+        <a
+          href="https://www.linkedin.com/in/sunilramaiah/details/recommendations/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="rec-callout fade-in"
+        >
+          <div className="rec-callout-quote">“</div>
+          <div className="rec-callout-text">
+            <strong>What colleagues say</strong>
+            <span>
+              Read recommendations from managers, peers and engineers I've led at Udemy,
+              Instacart and beyond.
+            </span>
+          </div>
+          <div className="rec-callout-cta">Read on LinkedIn ↗</div>
+        </a>
       </div>
     </section>
   )

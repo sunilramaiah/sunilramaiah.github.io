@@ -42,13 +42,6 @@ export default function Contact() {
                   <span>linkedin.com/in/sunilramaiah</span>
                 </div>
               </a>
-              <a href="mailto:sunilramaiah@gmail.com" className="contact-link">
-                <div className="contact-link-icon email">✉️</div>
-                <div className="contact-link-text">
-                  <strong>Email</strong>
-                  <span>sunilramaiah@gmail.com</span>
-                </div>
-              </a>
               <a
                 href="https://usamtour.bluegolf.com/bluegolf/usamtour22/profile/sramaiah1/tresults.htm"
                 target="_blank"
