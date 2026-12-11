@@ -7,7 +7,7 @@ export default function About() {
         <div className="section-divider" />
         <div className="about-grid fade-in">
           <div className="about-photo-wrap">
-            <img src="photo.jpg" alt="Sunil Ramaiah" className="about-photo" />
+            <img src="sunil.jpg" alt="Sunil Ramaiah on the golf course" className="about-photo" />
           </div>
           <div className="about-text">
             <p>
@@ -37,7 +37,7 @@ export default function About() {
           <div className="about-stats">
             {[
               { num: '20+', label: 'Years of Experience' },
-              { num: '7', label: 'Companies, startup to enterprise' },
+              { num: '8', label: 'Companies, startup to enterprise' },
               { num: '8-30+', label: 'Built and managed team sizes' },
               { num: '3', label: 'Golf titles in 2026' },
             ].map(({ num, label }) => (
