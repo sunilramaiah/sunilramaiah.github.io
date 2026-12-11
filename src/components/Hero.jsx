@@ -26,7 +26,7 @@ export default function Hero() {
           </div>
         </div>
         <div className="hero-photo-wrap">
-          <img src="profile.jpg" alt="Sunil Ramaiah" className="hero-photo" />
+          <img src="main.jpg" alt="Sunil Ramaiah smiling outdoors in the mountains" className="hero-photo" />
           <a href="#golf" className="hero-badge">
             <span className="hero-badge-icon">🏆</span>
             <span>
