@@ -25,6 +25,11 @@ const groups = [
     tags: ['Product Sense', 'Stakeholder Management', 'Go-to-Market', 'Data-Driven Decisions', 'Startup Experience'],
   },
   {
+    icon: '🤖',
+    title: 'AI & LLMs',
+    tags: ['LLM Applications', 'Agentic AI', 'Claude API', 'OpenAI Agents SDK', 'LangGraph', 'CrewAI', 'MCP'],
+  },
+  {
     icon: '🎓',
     title: 'Teaching & Coaching',
     tags: ['Mentorship', 'Engineering Coaching', 'Golf Instruction', 'Public Speaking', 'Knowledge Sharing'],

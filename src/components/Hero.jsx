@@ -4,7 +4,7 @@ export default function Hero() {
       <div className="hero-bg" />
       <div className="hero-inner">
         <div className="hero-content">
-          <div className="hero-tag">Engineering Leader · Mentor · Golfer</div>
+          <div className="hero-tag">Engineering Leader · AI Enthusiast · Golfer</div>
           <h1>
             Sunil <em>Ramaiah</em>
           </h1>

@@ -23,6 +23,11 @@ export default function About() {
               engineers can do their best work.
             </p>
             <p>
+              I'm an <strong>AI enthusiast and a lifelong learner</strong>. I spend nights and
+              weekends building with LLMs and agentic frameworks, because shipping something
+              real is the fastest way to learn what a new technology can actually do.
+            </p>
+            <p>
               Outside of tech, I'm an avid <strong>golfer and teacher</strong>. I believe
               golf — like engineering — rewards patience, precision, and a commitment to
               continuous improvement. I compete in amateur tournaments and love helping

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const links = ['about', 'experience', 'skills', 'golf', 'contact']
+const links = ['about', 'experience', 'skills', 'projects', 'golf', 'contact']
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
