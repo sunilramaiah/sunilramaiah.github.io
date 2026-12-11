@@ -1,7 +1,9 @@
-// Add a new entry at the top each year. `photo` is optional (served from /public).
+// Add a new entry at the top each year. `photo` is optional (served from /public);
+// `featured` gives the year the large dark card.
 const achievements = [
   {
     year: '2026',
+    featured: true,
     headline: 'A season to remember',
     photo: 'championship_2026.jpeg',
     photoAlt: 'Sunil holding the 2026 IAGA Club Champion, Golfer of the Year and Match Play trophies',
@@ -25,6 +27,8 @@ const achievements = [
   },
   {
     year: '2024',
+    photo: 'ruby_hills.jpg',
+    photoAlt: 'Sunil holding the Ruby Hill Amateur Hogan Flight champion trophy',
     titles: [
       {
         icon: '🥇',
@@ -34,12 +38,14 @@ const achievements = [
     ],
   },
   {
-    year: '2022',
+    year: '2021',
+    photo: 'yocha.jpg',
+    photoAlt: 'Sunil holding the Cache Creek Classic Hogan Flight champion trophy at Yocha Dehe Golf Club',
     titles: [
       {
         icon: '🥇',
-        title: 'Yocha De He',
-        sub: 'Champion · US AM Tour · Hogan Flight',
+        title: 'Cache Creek Classic at Yocha Dehe',
+        sub: 'Champion · US AM Tour · Hogan Flight · November 19, 2021',
       },
     ],
   },
@@ -98,7 +104,7 @@ export default function Golf() {
           {achievements.map(a => (
             <article
               key={a.year}
-              className={`season fade-in${a.photo ? ' season-featured' : ''}`}
+              className={`season fade-in${a.photo ? ' season-has-photo' : ''}${a.featured ? ' season-featured' : ''}`}
             >
               {a.photo && (
                 <div className="season-photo">

@@ -1,121 +1,128 @@
+import { useEffect, useRef, useState } from 'react'
+
+// Most recent first. Keep `summary` to one short sentence. `title`, `summary` and `tags` are optional.
 const jobs = [
   {
     current: true,
-    company: 'PayPal — San Jose, CA',
+    company: 'PayPal',
     title: 'Engineering Leader',
     date: 'Present',
-    desc: 'Leading multiple engineering teams building scalable payments, promotions, and platform products serving hundreds of millions of customers globally. Hiring and growing top-tier talent across backend (Java/Spring), mobile (Android/iOS), and full-stack (Node.js) disciplines. Driving technical strategy, architectural decisions, and cross-functional alignment.',
-    badges: [
-      { label: 'Java / Spring' },
-      { label: 'Node.js' },
-      { label: 'Android' },
-      { label: 'Payments' },
-      { label: 'Hiring', green: true },
-    ],
+    summary: 'Leading backend, mobile and full-stack teams building payments and promotions for hundreds of millions of customers.',
+    tags: ['Payments', 'Java / Spring', 'Node.js'],
   },
   {
-    company: 'Udemy — San Francisco, CA',
+    company: 'Udemy',
     title: 'Engineering Manager',
     date: '2022 – 2024',
-    desc: 'Led the Subscriptions, Insights & Reporting, and Integrations teams spanning both B2B and Consumer product lines. Successfully delivered large, high-impact initiatives across the full stack while growing and mentoring a distributed engineering team. Navigated seamlessly between product strategy and deep technical execution.',
-    badges: [
-      { label: 'EdTech' },
-      { label: 'B2B & Consumer' },
-      { label: 'Subscriptions' },
-      { label: 'Integrations' },
-    ],
+    summary: 'Led the Subscriptions, Insights & Reporting and Integrations teams across B2B and Consumer.',
+    tags: ['Subscriptions', 'B2B'],
   },
   {
-    company: 'Instacart — San Francisco, CA',
-    title: 'Engineering Manager / Senior Software Engineer',
+    company: 'Instacart',
+    title: 'Engineering Manager',
     date: '2020 – 2022',
-    desc: 'Joined the Ads team as an IC engineer and quickly stepped into a management role as the team scaled from ~8 to 30+ engineers across multiple squads. Prototyped a Go-based ads auction server to migrate off Ruby on Rails, and drove rapid experimentation to grow the sponsored results product across more customer experiences.',
-    badges: [
-      { label: 'Go' },
-      { label: 'Ruby on Rails' },
-      { label: 'Ads & Monetization' },
-      { label: 'Team Scaling' },
-    ],
+    summary: 'Grew the Ads team from ~8 to 30+ engineers and prototyped a Go ads auction server.',
+    tags: ['Ads', 'Go'],
   },
   {
-    company: 'Uber — San Francisco, CA',
+    company: 'Uber',
     title: 'Senior Software Engineer',
-    date: '2015 – 2020',
-    desc: 'Contributed to core platform engineering at one of the world\'s fastest-growing technology companies. Worked on high-scale systems serving millions of rides daily, collaborating across teams to deliver reliable, performant software.',
-    badges: [
-      { label: 'Distributed Systems' },
-      { label: 'Platform Engineering' },
-      { label: 'High Scale' },
-    ],
+    date: '2017 – 2020',
+    summary: 'Core platform engineering on high-scale systems serving millions of rides a day.',
+    tags: ['Distributed Systems'],
   },
   {
-    company: 'Apple — Cupertino, CA',
-    title: 'Senior Software Engineer — iAd',
+    company: 'Tasteful (BotCentral)',
+    title: 'Founding Backend Engineer',
+    date: '2015 – 2017',
+    summary: 'Engineer #2. Built the AWS backend, Android app and a multi-platform chatbot builder; hired the backend team.',
+    tags: ['AWS', 'Chatbots', 'Android'],
+  },
+  {
+    company: 'Apple',
+    title: 'Senior Software Engineer, iAd',
     date: '2013 – 2015',
-    desc: 'Engineered core features for iAd Workbench, Apple\'s digital advertising platform, enabling advertisers to design and deploy rich interactive ad campaigns across iOS.',
-    badges: [
-      { label: 'iOS' },
-      { label: 'Advertising' },
-      { label: 'Mobile SDK' },
-    ],
+    summary: "Built core features for iAd Workbench, Apple's platform for interactive iOS ad campaigns.",
+    tags: ['iOS', 'Advertising'],
   },
   {
-    company: 'Intuit — Mountain View, CA',
+    company: 'Intuit',
     title: 'Senior Software Engineer',
     date: '2011 – 2013',
-    desc: 'Built Intuit PaperTrail, an iOS app for receipt and mileage tracking for small business owners. Won the Intuit Tech Challenge (Mar 2012) — a company-wide engineering competition recognizing top innovation.',
-    badges: [
-      { label: 'iOS' },
-      { label: 'FinTech' },
-      { label: '🏆 Tech Challenge Winner', green: true },
-    ],
+    summary: 'Built PaperTrail, an iOS receipt and mileage tracker for small businesses.',
+    tags: ['iOS', '🏆 Tech Challenge winner'],
   },
   {
-    company: 'Qualcomm / MediaFLO — San Diego, CA',
-    title: 'Software Engineer',
+    company: 'Qualcomm',
+    title: 'Software Engineer, MediaFLO',
     date: '2004 – 2006',
-    desc: 'Early career engineering role on MediaFLO, Qualcomm\'s mobile broadcast technology platform. Built software for next-generation wireless multimedia delivery systems.',
-    badges: [
-      { label: 'Embedded Systems' },
-      { label: 'Mobile' },
-      { label: 'Wireless' },
-    ],
+    summary: "Built software for MediaFLO, Qualcomm's mobile broadcast platform.",
+    tags: ['Wireless', 'Mobile'],
   },
 ]
 
 export default function Experience() {
+  const track = useRef(null)
+  const [edges, setEdges] = useState({ start: true, end: false })
+
+  useEffect(() => {
+    const el = track.current
+    const update = () => setEdges({
+      start: el.scrollLeft <= 4,
+      end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 4,
+    })
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      el.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  const scroll = dir => {
+    const el = track.current
+    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: 'smooth' })
+  }
+
   return (
     <section id="experience">
       <div className="container">
-        <div className="section-label">Career</div>
-        <h2>Experience</h2>
-        <div className="section-divider" />
-        <div className="timeline">
-          {jobs.map(job => (
-            <div
-              key={job.company}
-              className={`timeline-item fade-in${job.current ? ' current' : ''}`}
-            >
-              <div className="timeline-dot" />
-              <div className="timeline-card">
-                <div className="timeline-header">
-                  <div>
-                    <div className="timeline-company">{job.company}</div>
-                    <div className="timeline-title">{job.title}</div>
-                  </div>
-                  <div className="timeline-date">{job.date}</div>
+        <div className="xp-head">
+          <div>
+            <div className="section-label">Career</div>
+            <h2>Experience</h2>
+            <div className="section-divider" />
+          </div>
+          <div className="xp-nav">
+            <button aria-label="Earlier roles" onClick={() => scroll(-1)} disabled={edges.start}>←</button>
+            <button aria-label="Later roles" onClick={() => scroll(1)} disabled={edges.end}>→</button>
+          </div>
+        </div>
+
+        {/* fade-in stays on a static element: React rewrites className on re-render,
+            which would drop the "visible" class the observer adds */}
+        <div className="fade-in">
+        <div className={`xp-wrap${edges.end ? ' at-end' : ''}`}>
+          <ol className="xp-track" ref={track}>
+            {jobs.map(job => (
+              <li key={job.company} className={`xp-item${job.current ? ' current' : ''}`}>
+                <div className="xp-date">{job.date}</div>
+                <div className="xp-dot" />
+                <div className="xp-card">
+                  <div className="xp-company">{job.company}</div>
+                  {job.title && <div className="xp-title">{job.title}</div>}
+                  {job.summary && <p className="xp-summary">{job.summary}</p>}
+                  {job.tags?.length > 0 && (
+                    <div className="xp-tags">
+                      {job.tags.map(t => <span className="badge" key={t}>{t}</span>)}
+                    </div>
+                  )}
                 </div>
-                <p className="timeline-desc">{job.desc}</p>
-                <div className="badge-list">
-                  {job.badges.map(b => (
-                    <span key={b.label} className={`badge${b.green ? ' green' : ''}`}>
-                      {b.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ol>
+        </div>
         </div>
       </div>
     </section>
