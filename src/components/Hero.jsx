@@ -2,22 +2,24 @@ export default function Hero() {
   return (
     <section id="hero">
       <div className="hero-bg" />
-      <div className="hero-grid" />
       <div className="hero-inner">
         <div className="hero-content">
           <div className="hero-tag">Engineering Leader · Mentor · Golfer</div>
-          <h1>Sunil Ramaiah</h1>
+          <h1>
+            Sunil <em>Ramaiah</em>
+          </h1>
           <p className="hero-sub">
-            20+ years building <strong>world-class technology</strong> at scale —
-            currently leading engineering at <strong>PayPal</strong>.
+            20+ years building <strong>technology at scale</strong>, now leading
+            engineering at <strong>PayPal</strong>. Off the clock, I'm chasing pins:
+            2026 IAGA Hawk Golfer of the Year.
           </p>
           <div className="hero-cta">
-            <a href="#about" className="btn btn-primary">About Me</a>
+            <a href="#experience" className="btn btn-primary">See my work</a>
             <a
               href="https://www.linkedin.com/in/sunilramaiah/"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-outline"
+              className="btn btn-ghost"
             >
               LinkedIn ↗
             </a>
@@ -25,11 +27,14 @@ export default function Hero() {
         </div>
         <div className="hero-photo-wrap">
           <img src="profile.jpg" alt="Sunil Ramaiah" className="hero-photo" />
+          <a href="#golf" className="hero-badge">
+            <span className="hero-badge-icon">🏆</span>
+            <span>
+              <strong>3 titles</strong>
+              <small>2026 IAGA season</small>
+            </span>
+          </a>
         </div>
-      </div>
-      <div className="scroll-indicator">
-        <div className="scroll-line" />
-        <span>Scroll</span>
       </div>
     </section>
   )

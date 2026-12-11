@@ -1,13 +1,15 @@
 import { useState } from 'react'
 
+const links = ['about', 'experience', 'skills', 'golf', 'contact']
+
 export default function Nav() {
   const [open, setOpen] = useState(false)
 
   return (
     <nav id="navbar">
-      <div className="nav-logo">SR</div>
+      <a href="#hero" className="nav-logo">Sunil Ramaiah</a>
       <ul className={`nav-links${open ? ' open' : ''}`}>
-        {['about','experience','skills','recommendations','golf','contact'].map(id => (
+        {links.map(id => (
           <li key={id}>
             <a href={`#${id}`} onClick={() => setOpen(false)}>
               {id.charAt(0).toUpperCase() + id.slice(1)}
@@ -16,8 +18,9 @@ export default function Nav() {
         ))}
       </ul>
       <button
-        className="hamburger"
+        className={`hamburger${open ? ' open' : ''}`}
         aria-label="Menu"
+        aria-expanded={open}
         onClick={() => setOpen(o => !o)}
       >
         <span /><span /><span />

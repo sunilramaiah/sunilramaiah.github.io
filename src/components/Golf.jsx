@@ -1,29 +1,54 @@
-const highlights = [
+// Add a new entry at the top each year. `photo` is optional (served from /public).
+const achievements = [
   {
-    icon: '🥇',
-    title: 'Ruby Hill Amateur — Champion',
-    sub: 'US AM Tour · Hogan Flight · January 8, 2024',
+    year: '2026',
+    headline: 'A season to remember',
+    photo: 'championship_2026.jpeg',
+    photoAlt: 'Sunil holding the 2026 IAGA Club Champion, Golfer of the Year and Match Play trophies',
+    titles: [
+      {
+        icon: '🏆',
+        title: 'IAGA Indi Match Play Championship',
+        sub: 'Champion',
+      },
+      {
+        icon: '🥇',
+        title: 'IAGA Hawk Club Championship',
+        sub: 'Club Champion',
+      },
+      {
+        icon: '🦅',
+        title: 'IAGA Hawk Golfer of the Year',
+        sub: 'Awarded for the 2026 season',
+      },
+    ],
   },
   {
-    icon: '🏆',
-    title: 'Multiple Tour Wins',
-    sub: 'Active competitor on the US AM Tour circuit',
+    year: '2024',
+    titles: [
+      {
+        icon: '🥇',
+        title: 'Ruby Hill Amateur',
+        sub: 'Champion · US AM Tour · Hogan Flight · January 8, 2024',
+      },
+    ],
   },
   {
-    icon: '🎯',
-    title: 'Precision Under Pressure',
-    sub: 'Every round is a lesson in focus and decision-making',
+    year: '2022',
+    titles: [
+      {
+        icon: '🥇',
+        title: 'Yocha De He',
+        sub: 'Champion · US AM Tour · Hogan Flight',
+      },
+    ],
   },
-  {
-    icon: '📚',
-    title: 'Teaching the Game',
-    sub: 'Sharing fundamentals and love for golf with others',
-  },
-  {
-    icon: '🌿',
-    title: 'Continuous Improvement',
-    sub: 'Always working on the next aspect of the game',
-  },
+]
+
+const values = [
+  { icon: '🎯', title: 'Precision under pressure', sub: 'Every round is a lesson in focus and decision-making' },
+  { icon: '📚', title: 'Teaching the game', sub: 'Sharing fundamentals and a love for golf with others' },
+  { icon: '🌿', title: 'Continuous improvement', sub: 'Always working on the next part of the game' },
 ]
 
 export default function Golf() {
@@ -33,39 +58,70 @@ export default function Golf() {
         <div className="section-label">On the Course</div>
         <h2>Golf</h2>
         <div className="section-divider" />
+
         <div className="golf-layout fade-in">
           <div>
             <p className="golf-intro">
-              Golf is more than a hobby for me — it's a pursuit of mastery that mirrors everything
-              I love about engineering. Both reward patience, deliberate practice, and the humility
+              Golf is more than a hobby for me. It's a pursuit of mastery that mirrors everything
+              I love about engineering: both reward patience, deliberate practice, and the humility
               to keep learning.
             </p>
             <p className="golf-intro">
-              I compete in US AM Tour amateur tournaments across the country and have won
-              multiple times on tour. Teaching golf gives me the same joy as mentoring
-              engineers — watching someone click with a concept and improve is deeply rewarding.
+              I compete in amateur events with the IAGA and the US AM Tour. Teaching golf gives me
+              the same joy as mentoring engineers: watching someone click with a concept and
+              improve is deeply rewarding.
             </p>
             <a
               href="https://usamtour.bluegolf.com/bluegolf/usamtour22/profile/sramaiah1/tresults.htm"
               target="_blank"
               rel="noopener noreferrer"
-              className="tournament-link"
+              className="text-link"
             >
-              View Tournament Results →
+              View US AM Tour results →
             </a>
           </div>
-          <div className="golf-card">
-            <div className="golf-card-title">⛳ What Golf Means to Me</div>
-            {highlights.map(h => (
-              <div className="golf-highlight" key={h.title}>
-                <div className="golf-highlight-icon">{h.icon}</div>
-                <div className="golf-highlight-text">
-                  <strong>{h.title}</strong>
-                  <span>{h.sub}</span>
+          <div className="golf-values">
+            {values.map(v => (
+              <div className="golf-value" key={v.title}>
+                <div className="golf-value-icon">{v.icon}</div>
+                <div>
+                  <strong>{v.title}</strong>
+                  <span>{v.sub}</span>
                 </div>
               </div>
             ))}
           </div>
+        </div>
+
+        <h3 className="subhead fade-in">Year by Year</h3>
+        <div className="season-list">
+          {achievements.map(a => (
+            <article
+              key={a.year}
+              className={`season fade-in${a.photo ? ' season-featured' : ''}`}
+            >
+              {a.photo && (
+                <div className="season-photo">
+                  <img src={a.photo} alt={a.photoAlt} loading="lazy" />
+                </div>
+              )}
+              <div className="season-body">
+                <div className="season-year">{a.year}</div>
+                {a.headline && <div className="season-headline">{a.headline}</div>}
+                <ul className="season-titles">
+                  {a.titles.map(t => (
+                    <li key={t.title}>
+                      <span className="season-icon">{t.icon}</span>
+                      <div>
+                        <strong>{t.title}</strong>
+                        <span>{t.sub}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

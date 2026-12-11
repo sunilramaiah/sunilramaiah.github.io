@@ -1,7 +1,12 @@
 export default function Footer() {
   return (
     <footer>
-      <p>© 2025 Sunil Ramaiah · Morgan Hill, California · Built with ❤️ and clean code</p>
+      <p>
+        © {new Date().getFullYear()} Sunil Ramaiah · Morgan Hill, California ·{' '}
+        <a href="https://www.linkedin.com/in/sunilramaiah/" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </p>
     </footer>
   )
 }
